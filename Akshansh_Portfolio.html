@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Akshansh — Portfolio</title>
+  <meta name="description" content="Akshansh Portfolio – Developer, AI/ML enthusiast, and problem-solver from Bennett University." />
+  <meta name="keywords" content="Portfolio, Akshansh, Python, AI, ML, Bennett University, Developer, Student" />
+  <style>
+    :root{
+      --bg: linear-gradient(115deg, #081226 0%, #1e293b 65%, #312e81 100%);
+      --muted:#94a3b8;
+      --accent:#6ee7b7;
+      --accent-2:#60a5fa;
+      --accent-3:#f472b6;
+      --accent-4:#fbbf24;
+      --glass: rgba(255,255,255,0.08);
+      --maxw:970px;
+      --radius:18px;
+      --gap:22px;
+      --shadow: 0 10px 30px 0 rgba(45,55,72,0.36), 0 1px 0 0 rgba(110,231,183,0.08) inset;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      min-height:100vh;
+      padding:40px 10px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      /* Custom gradients background */
+      background: 
+        radial-gradient(50vw 22vh at 14% 10%, #60a5fa88 0%, transparent 70%),
+        radial-gradient(36vw 16vh at 88% 90%, #f472b652 0%, transparent 80%),
+        radial-gradient(38vw 20vh at 52% 70%, #fbbf2477 0%, transparent 80%),
+        var(--bg);
+      color:#f2f6fc;
+      transition: background 0.7s;
+    }
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+      background:linear-gradient(130deg,rgba(96,165,250,0.08) 0%,rgba(236,72,153,0.08) 35%,rgba(251,191,36,0.07) 100%);
+      border-radius:22px;
+      padding:28px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(7px);
+      transition:background 0.5s;
+    }
+    .header{
+      display:flex;
+      align-items:center;
+      gap:26px;
+      border-bottom:1.5px solid rgba(255,255,255,0.09);
+      padding-bottom:22px;
+    }
+    .avatar{
+      width:74px;
+      height:74px;
+      border-radius:50%;
+      overflow:hidden;
+      background:linear-gradient(135deg,var(--accent-2), var(--accent), var(--accent-3));
+      box-shadow:0 10px 24px rgba(96,165,250,0.13);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:31px;
+      font-weight:700;
+      color:#042028;
+    }
+    .avatar img{
+      width:74px;
+      height:74px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+    .title{
+      flex:1;
+    }
+    .title h1{
+      margin:0;
+      font-size:25px;
+      font-weight:700;
+      background:linear-gradient(90deg, var(--accent-2), var(--accent-4), var(--accent-3));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .title p{
+      margin:9px 0 0 0;
+      color:var(--muted);
+      font-size:15px;
+    }
+    .cta{
+      display:flex;
+      gap:10px;
+      margin-left:auto;
+    }
+    .button{
+      padding:11px 20px;
+      background:linear-gradient(90deg,var(--accent),var(--accent-3),var(--accent-2));
+      color:#0c2e2a;
+      border-radius:13px;
+      text-decoration:none;
+      font-weight:700;
+      font-size:15px;
+      transition:box-shadow 0.3s, background 0.4s;
+      box-shadow:0 2px 8px rgba(110,231,183,0.16);
+      border:none;
+      letter-spacing:0.03em;
+    }
+    .button:hover,.secondary:hover{
+      background:linear-gradient(92deg,var(--accent-3),var(--accent-4),var(--accent-2));
+      box-shadow:0 6px 20px rgba(251,191,36,0.22);
+      color:#081226;
+    }
+    .secondary{
+      background:transparent;
+      border:1.5px solid rgba(255,255,255,0.12);
+      color:var(--accent-2);
+      font-size:15px;
+      padding:11px 17px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:var(--gap);
+      margin-top:22px;
+    }
+    .card{
+      background:var(--glass);
+      border-radius:var(--radius);
+      padding:20px 20px 16px 20px;
+      border:1.5px solid rgba(255,255,255,0.04);
+      margin-bottom:23px;
+      box-shadow:0 2px 8px rgba(96,165,250,0.12);
+      transition: background 0.4s;
+    }
+    h2{
+      margin:0 0 11px 0;
+      font-size:18px;
+      font-weight:700;
+      color:var(--accent-2);
+      background:linear-gradient(90deg, var(--accent-2), var(--accent-4), var(--accent-3));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .about p{margin:0;color:var(--muted);line-height:1.7}
+    .skills .skill-tag{
+      display:inline-block;
+      padding:8px 15px;
+      background:linear-gradient(92deg, var(--accent-2), var(--accent-3), var(--accent-4));
+      border-radius:999px;
+      margin:6px 8px 0 0;
+      font-size:14px;
+      color:#1e293b;
+      font-weight:600;
+      transition:background 0.2s;
+      box-shadow:0 2px 7px rgba(251,191,36,0.07);
+    }
+    .skills .skill-tag:hover{
+      background:linear-gradient(91deg, var(--accent-3), var(--accent-4), var(--accent-2));
+      color:#fff;
+    }
+    .project-list{
+      list-style:none;
+      margin:0;
+      padding:0;
+    }
+    .project-list li{
+      margin-bottom:17px;
+      background:linear-gradient(90deg, #60a5fa22, #6ee7b722, #f472b622);
+      border-radius:9px;
+      padding:12px;
+      box-shadow:0 2px 13px rgba(236,72,153,0.05);
+      transition: background 0.4s;
+    }
+    .project-list strong{
+      font-size:16px;
+      color:#e6eef8;
+    }
+    .project-list a{
+      font-size:14px;
+      color:var(--accent-4);
+      text-decoration:none;
+      font-weight: bold;
+    }
+    .project-meta{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:5px;
+    }
+    .interests-list{
+      margin:0;
+      padding-left:19px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .contact-list{list-style:none;padding:0;margin:0;font-size:15px;}
+    .contact-list li{margin-bottom:13px;}
+    .contact-list a{
+      color:var(--accent-2);
+      text-decoration:none;
+      font-size:15px;
+      word-break:break-all;
+      font-weight: 500;
+    }
+    .contact-list a.github-link {
+      color:var(--accent-4);
+    }
+    .footer{
+      margin-top:23px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+      padding-top:14px;
+      border-top:1px solid rgba(255,255,255,0.05);
+      letter-spacing: 0.03em;
+    }
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr;}
+      aside{margin-top:16px;}
+      .avatar{width:59px;height:59px;}
+      .avatar img{width:59px;height:59px;}
+    }
+    code{
+      background:rgba(255,255,255,0.11);
+      padding:2px 10px;
+      border-radius:8px;
+      color:#dffcf0;
+      font-size:14px;
+      box-shadow:0 2px 8px rgba(60,165,250,0.09);
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <div class="header">
+      <div class="avatar">
+        <!-- Replace 'avatar.jpg' with your real photo -->
+        <img src="avatar.jpg" alt="Akshansh's Avatar" onerror="this.style.display='none';this.parentNode.textContent='AG';">
+      </div>
+      <div class="title">
+        <h1>Akshansh Gupta</h1>
+        <p>CS Student at Bennett University · Developer · Interested in AI, ML, Cybersecurity & Web</p>
+      </div>
+      <div class="cta">
+        <a class="button" href="mailto:akshanshgupta8001@gmail.com">Email Me</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <main>
+        <section class="card about">
+          <h2>About</h2>
+          <p>I am a Computer Science student at Bennett University passionate about coding, problem solving, and building practical tools. I’m eager to work in fields like AI, Machine Learning, and Cybersecurity, and love contributing to teamwork and innovative projects.</p>
+        </section>
+
+        <section class="card skills">
+          <h2>Skills</h2>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML / CSS</span>
+          <span class="skill-tag">Problem Solving</span>
+          <span class="skill-tag">AI / ML Basics</span>
+          <span class="skill-tag">Ethical Hacking (learning)</span>
+          <span class="skill-tag">React (beginner)</span>
+        </section>
+
+        <section class="card projects">
+          <h2>Projects</h2>
+          <ul class="project-list">
+            <li>
+              <strong>Python Automation Tools</strong>
+              <div class="project-meta">A set of scripts for daily automation tasks.<br> <a class="github-link" href="https://github.com/Akshansh0769/python-automation-tools" target="_blank">GitHub</a></div>
+            </li>
+            <li>
+              <strong>AI Mini Projects</strong>
+              <div class="project-meta">Projects exploring ML basics and data manipulation.<br> <a class="github-link" href="https://github.com/Akshansh0769/ai-experiments" target="_blank">GitHub</a></div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card interests">
+          <h2>Interests</h2>
+          <ul class="interests-list">
+            <li>AI and Machine Learning</li>
+            <li>Ethical Hacking & Cybersecurity</li>
+            <li>Coding Challenges & Automation</li>
+            <li>Badminton · Gaming · Anime</li>
+          </ul>
+        </section>
+      </main>
+      <aside>
+        <section class="card contact">
+          <h2>Contact</h2>
+          <ul class="contact-list">
+            <li>
+              <strong>Email:</strong>
+              <a href="mailto:akshanshgupta8001@gmail.com">
+                akshanshgupta8001@gmail.com
+              </a>
+            </li>
+            <li><strong>GitHub:</strong> <a class="github-link" href="https://github.com/Akshansh0769" target="_blank">github.com/Akshansh0769</a></li>
+            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/akshansh-gupta-26008b348" target="_blank">www.linkedin.com/in/akshansh-gupta-26008b348</a></li>
+            <li><strong>Location:</strong> Greater Noida, India</li>
+          </ul>
+          <div style="margin-top:12px">
+            <a class="button" href="mailto:akshanshgupta8001@gmail.com?subject=Hi%20Akshansh">Send Email</a>
+            <a class="secondary" href="#" id="copy-link">Copy profile link</a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Availability</h2>
+          <p style="color:var(--muted);margin:0">Open to club, group, or open-source projects, internships, and tech events.</p>
+        </section>
+      </aside>
+    </div>
+
+    <div class="footer">
+      Built by Akshansh Gupta · 2025 &mdash; Last update: November 14, 2025
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('copy-link').addEventListener('click', function(e){
+      e.preventDefault();
+      const url = location.href;
+      if(navigator.clipboard){
+        navigator.clipboard.writeText(url).then(() => alert('Profile link copied!'));
+      } else {
+        prompt('Copy this URL', url);
+      }
+    });
+  </script>
+</body>
+</html>
